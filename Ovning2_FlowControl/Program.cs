@@ -3,7 +3,7 @@
     internal class Program
     {
         const string INTRO_MESSAGE = "Welcome to whatever this app is";
-        const string OPTIONS_MESSAGE = "1: Enkelt biljettpris\n2: Biljettpris för sällskap\n0: Avsluta";
+        const string OPTIONS_MESSAGE = "1: Enkelt biljettpris\n2: Biljettpris för sällskap\n3: Upprepa 10 gånger\n4: Tredje ordet\n0: Avsluta";
         const string INVALID_INPUT_MESSAGE = "Ogiltigt värde";
         static void Main()
         {
@@ -21,12 +21,40 @@
                     case "2":
                         MultipleTicketPrice();
                         break;
+                    case "3":
+                        RepeatTenTimes();
+                        break;
+                    case "4":
+                        ThirdWord();
+                        break;
                     case "0": 
                         cont = false;
                         break;
                     default:
                         Console.WriteLine(INVALID_INPUT_MESSAGE);
                         break;
+                }
+            }
+        }
+
+        private static void ThirdWord()
+        {
+            throw new NotImplementedException();
+        }
+
+        private static void RepeatTenTimes()
+        {
+            Console.WriteLine("Skriv något:");
+            string? input = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(input))
+            {
+                Console.WriteLine(INVALID_INPUT_MESSAGE);
+            }
+            else
+            {
+                for (int i = 0; i < 10; i++)
+                {
+                    Console.Write($"{i}: {input} ");
                 }
             }
         }
