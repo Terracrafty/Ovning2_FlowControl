@@ -39,7 +39,16 @@
 
         private static void ThirdWord()
         {
-            throw new NotImplementedException();
+            Console.WriteLine("Skriv en mening med minst tre ord: ");
+            string[]? input = Console.ReadLine()?.Split();
+            if (input == null || input[2] == null) 
+            {
+                Console.WriteLine(INVALID_INPUT_MESSAGE);
+            }
+            else
+            {
+                Console.WriteLine(input[2]);
+            }
         }
 
         private static void RepeatTenTimes()
