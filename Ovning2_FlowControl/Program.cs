@@ -14,7 +14,9 @@
                 string? input = Console.ReadLine();
                 switch (input)
                 {
-
+                    case "1":
+                        SingleTicketPrice();
+                        break;
                     case "0": 
                         cont = false;
                         break;
@@ -22,6 +24,30 @@
                         Console.WriteLine("Input not recognized");
                         break;
                 }
+            }
+        }
+
+        static void SingleTicketPrice()
+        {
+            int input;
+            if (int.TryParse(Console.ReadLine(), out input))
+            {
+                if (input < 20)
+                {
+                    Console.WriteLine("Ungdomspris: 80kr");
+                }
+                else if (input > 64)
+                {
+                    Console.WriteLine("Pensionärspris: 90kr");
+                }
+                else
+                {
+                    Console.WriteLine("Standardpris: 120kr");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Ogiltigt värde");
             }
         }
     }
