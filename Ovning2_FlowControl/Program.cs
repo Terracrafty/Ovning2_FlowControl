@@ -41,19 +41,28 @@
         {
             Console.WriteLine("Skriv en mening med minst tre ord: ");
             string[]? input = Console.ReadLine()?.Split();
-            if (input == null || input[2] == null) 
+            try
+            {
+
+
+                if (input == null || input[2] == null)
+                {
+                    Console.WriteLine(INVALID_INPUT_MESSAGE);
+                }
+                else
+                {
+                    Console.WriteLine(input[2]);
+                }
+            }
+            catch
             {
                 Console.WriteLine(INVALID_INPUT_MESSAGE);
-            }
-            else
-            {
-                Console.WriteLine(input[2]);
             }
         }
 
         private static void RepeatTenTimes()
         {
-            Console.WriteLine("Skriv något:");
+            Console.Write("Skriv något: ");
             string? input = Console.ReadLine();
             if (string.IsNullOrWhiteSpace(input))
             {
@@ -61,10 +70,11 @@
             }
             else
             {
-                for (int i = 0; i < 10; i++)
+                for (int i = 1; i <= 10; i++)
                 {
                     Console.Write($"{i}: {input} ");
                 }
+                Console.WriteLine();
             }
         }
 
